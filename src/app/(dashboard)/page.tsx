@@ -3,6 +3,7 @@
 import Link from "next/link";
 import {
   CalendarCheck,
+  CalendarCheck2,
   CalendarClock,
   CalendarX,
   PhoneIncoming,
@@ -29,6 +30,7 @@ export default function OverviewPage() {
   // exactly the rows that made it up.
   const tiles: { label: string; value: number; icon: LucideIcon; tone: "accent" | "secondary" | "success" | "destructive" | "muted"; href: string }[] = [
     { label: "Booked Appointments", value: data.booked_appointments, icon: CalendarCheck, tone: "success", href: "/appointments?status=booked" },
+    { label: "Confirmed Appointments", value: data.confirmed_appointments ?? 0, icon: CalendarCheck2, tone: "success", href: "/appointments?status=confirmed" },
     { label: "Rescheduled Appointments", value: data.rescheduled_appointments, icon: CalendarClock, tone: "secondary", href: "/appointments?status=rescheduled" },
     { label: "Cancelled Appointments", value: data.cancelled_appointments, icon: CalendarX, tone: "destructive", href: "/appointments?status=cancelled" },
     { label: "Inbound Calls", value: data.inbound_calls, icon: PhoneIncoming, tone: "accent", href: "/calls?call_type=inbound" },

@@ -72,17 +72,6 @@ export default function BusinessConfigSettingsPage() {
 
   return (
     <div className="max-w-xl">
-      {/* This whole page is under testing — editing is switched off (see the disabled `Save`
-         button and controls below); remove this banner and the `disabled` props together once it
-         should accept updates again. */}
-      <div className="mb-4 rounded-md border border-warning/30 bg-warning-bg px-4 py-3 text-sm text-warning">
-        Please contact the admin to update business configuration.
-      </div>
-
-      <p className="mb-6 text-sm text-muted-foreground">
-        Drives every slot-availability check — for the admin dashboard and the AI agent alike.
-      </p>
-
       <div className="flex flex-col gap-5">
         {update.isError && (
           <ErrorBanner message={update.error instanceof ApiError ? update.error.message : "Failed to save"} />
@@ -230,8 +219,6 @@ export default function BusinessConfigSettingsPage() {
           </div>
         )}
 
-        {/* Temporarily disabled — saving is switched off for now; re-enable by reverting this
-           `disabled` to `update.isPending` once it should accept updates again. */}
         <Button className="w-fit" disabled onClick={handleSave}>
           Save business hours
         </Button>
