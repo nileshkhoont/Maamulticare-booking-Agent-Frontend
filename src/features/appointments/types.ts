@@ -12,6 +12,13 @@ export interface Appointment {
   original_appointment_id?: string | null;
   notes?: string | null;
   created_by_call_id?: string | null;
+  day_before_response?: "confirmed" | "wants_reschedule" | "wants_cancel" | "unsure" | null;
+  day_before_responded_at?: string | null;
+  morning_response?: "confirmed" | "wants_reschedule" | "wants_cancel" | "unsure" | null;
+  morning_responded_at?: string | null;
+  confirmed_at?: string | null;
+  confirmed_by_call_id?: string | null;
+  needs_followup?: boolean;
   created_at: string;
   updated_at: string;
 }

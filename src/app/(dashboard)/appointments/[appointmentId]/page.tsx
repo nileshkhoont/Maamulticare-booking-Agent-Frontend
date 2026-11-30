@@ -31,7 +31,10 @@ export default function AppointmentDetailPage() {
   if (isLoading) return <LoadingSpinner />;
   if (isError || !appointment) return <ErrorBanner message="Failed to load appointment" />;
 
-  const canModify = appointment.status === "booked" || appointment.status === "rescheduled";
+  const canModify =
+    appointment.status === "booked" ||
+    appointment.status === "rescheduled" ||
+    appointment.status === "confirmed";
 
   return (
     <div className="max-w-2xl">
@@ -70,6 +73,46 @@ export default function AppointmentDetailPage() {
               </a>
               .
             </p>
+          )}
+
+          {(appointment.confirmed_at ||
+            appointment.day_before_response ||
+            appointment.morning_response ||
+            appointment.needs_followup) && (
+            <div className="rounded-md border border-border bg-muted/30 p-3 text-xs space-y-1">
+              <p className="font-semibold text-foreground text-sm">Confirmation & Reminders</p>
+              {appointment.confirmed_at && (
+                <p>
+                  <span className="font-medium text-muted-foreground">Confirmed:</span>{" "}
+                  {formatDateTime(appointment.confirmed_at)}
+                  {appointment.confirmed_by_call_id && (
+                    <span className="text-muted-foreground">
+                      {" "}via call{" "}
+                      <a href={`/calls/${appointment.confirmed_by_call_id}`} className="underline">
+                        {appointment.confirmed_by_call_id.slice(-6)}
+                      </a>
+                    </span>
+                  )}
+                </p>
+              )}
+              {appointment.day_before_response && (
+                <p>
+                  <span className="font-medium text-muted-foreground">Night Before:</span>{" "}
+                  <span className="capitalize">{appointment.day_before_response.replace("_", " ")}</span>
+                  {appointment.day_before_responded_at && ` (${formatDateTime(appointment.day_before_responded_at)})`}
+                </p>
+              )}
+              {appointment.morning_response && (
+                <p>
+                  <span className="font-medium text-muted-foreground">Morning Of:</span>{" "}
+                  <span className="capitalize">{appointment.morning_response.replace("_", " ")}</span>
+                  {appointment.morning_responded_at && ` (${formatDateTime(appointment.morning_responded_at)})`}
+                </p>
+              )}
+              {appointment.needs_followup && (
+                <p className="text-destructive font-medium">⚠️ Needs staff follow-up</p>
+              )}
+            </div>
           )}
 
           {canModify && (

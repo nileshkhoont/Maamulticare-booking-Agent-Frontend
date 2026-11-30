@@ -15,6 +15,7 @@ export const REFRESH_TOKEN_COOKIE = "aica_refresh_token";
 export const CALL_TYPE_LABELS: Record<string, string> = {
   inbound: "Incoming call",
   outbound_admin_scheduled: "Outgoing call",
+  outbound_reminder: "Reminder call",
 };
 
 export const CALL_STATUS_LABELS: Record<string, string> = {
@@ -25,6 +26,8 @@ export const CALL_STATUS_LABELS: Record<string, string> = {
 export const CALL_OUTCOME_LABELS: Record<string, string> = {
   appointment_booked: "Appointment Booked",
   appointment_rescheduled: "Appointment Rescheduled",
+  appointment_confirmed: "Appointment Confirmed",
+  confirmation_declined: "Confirmation Declined",
   callback_requested: "Callback Requested",
   no_action_taken: "No Action Taken",
 };
@@ -32,6 +35,7 @@ export const CALL_OUTCOME_LABELS: Record<string, string> = {
 export const APPOINTMENT_STATUS_LABELS: Record<string, string> = {
   booked: "Booked",
   rescheduled: "Rescheduled",
+  confirmed: "Confirmed",
   cancelled: "Cancelled",
   completed: "Completed",
   no_show: "No Show",
@@ -44,6 +48,7 @@ export const APPOINTMENT_STATUS_TONE: Record<AppointmentStatus, "success" | "des
   // Same green as "booked" — both mean "there's a real upcoming appointment", just deliberately
   // not distinguished by color; only "cancelled"/"no_show" (red) and "completed" (muted) differ.
   rescheduled: "success",
+  confirmed: "success",
   cancelled: "destructive",
   completed: "muted",
   no_show: "destructive",
@@ -65,4 +70,6 @@ export const CALL_SCHEDULE_STATUS_LABELS: Record<string, string> = {
 export const CALL_PURPOSE_LABELS: Record<string, string> = {
   admin_scheduled: "Admin Scheduled",
   person_requested_callback: "Person-Requested Callback",
+  appointment_reminder_day_before: "Reminder (Night Before)",
+  appointment_reminder_morning: "Reminder (Morning Of)",
 };
