@@ -155,6 +155,7 @@ function CallsPageInner() {
                   <TableCell>
                     <CallDirectionLabel
                       incoming={call.call_type === "inbound"}
+                      web={call.call_type === "outbound_web_enquiry"}
                       label={CALL_TYPE_LABELS[call.call_type] ?? call.call_type}
                     />
                   </TableCell>
