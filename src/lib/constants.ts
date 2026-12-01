@@ -16,6 +16,7 @@ export const CALL_TYPE_LABELS: Record<string, string> = {
   inbound: "Incoming call",
   outbound_admin_scheduled: "Outgoing call",
   outbound_reminder: "Reminder call",
+  outbound_web_enquiry: "Web outgoing call",
 };
 
 export const CALL_STATUS_LABELS: Record<string, string> = {
@@ -57,6 +58,7 @@ export const APPOINTMENT_STATUS_TONE: Record<AppointmentStatus, "success" | "des
 export const BOOKING_SOURCE_LABELS: Record<string, string> = {
   inbound_call: "Incoming call",
   admin_scheduled_call: "Outgoing call",
+  web_enquiry_call: "Web outgoing call",
 };
 
 export const CALL_SCHEDULE_STATUS_LABELS: Record<string, string> = {
@@ -72,4 +74,48 @@ export const CALL_PURPOSE_LABELS: Record<string, string> = {
   person_requested_callback: "Person-Requested Callback",
   appointment_reminder_day_before: "Reminder (Night Before)",
   appointment_reminder_morning: "Reminder (Morning Of)",
+  web_enquiry: "Website Enquiry",
+};
+
+export const WEB_ENQUIRY_FORM_LABELS: Record<string, string> = {
+  contact: "Appointment request",
+  international_enquiry: "International enquiry",
+  teleconsult_booking: "Teleconsultation",
+  report_upload: "Report upload",
+};
+
+// Shown in the Call column when no call was queued for the enquiry itself.
+export const WEB_ENQUIRY_NO_CALL_LABELS: Record<string, string> = {
+  international_number: "No call (international number)",
+};
+
+// Human labels for the website's coded answers, shown in the Web Enquiry details.
+export const WEB_ENQUIRY_VALUE_LABELS: Record<string, Record<string, string>> = {
+  centre: {
+    ahmedabad: "Ahmedabad — Maa MultiCare Hospital",
+    surat: "Surat — Maa Wellness Center",
+    online: "Online consultation",
+    "no-preference": "No preference",
+  },
+  patient_type: { domestic: "In India", international: "Outside India" },
+  consult_type: { initial: "Initial", "follow-up": "Follow-up" },
+  time_window: { morning: "Morning", afternoon: "Afternoon", evening: "Evening", any: "Any time" },
+  neuro: {
+    none: "None",
+    radiating: "Radiating pain",
+    numbness: "Numbness or tingling",
+    weakness: "Weakness",
+    several: "Several of these",
+    unsure: "Not sure",
+  },
+  previous_surgery: { yes: "Yes", no: "No" },
+  reports_available: { yes: "Yes", no: "No" },
+};
+
+export const WEB_ENQUIRY_RED_FLAG_LABELS: Record<string, string> = {
+  weakness: "New or worsening weakness in an arm or leg",
+  "bladder-bowel": "Loss of bladder or bowel control",
+  saddle: "Numbness in the groin or saddle area",
+  fever: "Fever with back or neck pain",
+  trauma: "A recent major fall, accident or injury",
 };

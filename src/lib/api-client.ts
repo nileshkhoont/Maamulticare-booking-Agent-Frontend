@@ -112,6 +112,30 @@ export async function apiFetch<T>(path: string, options: RequestOptions = {}): P
   return response.json() as Promise<T>;
 }
 
+/** Authenticated GET for a file (e.g. a patient's report) — returns it as a Blob. Plain links can't
+ * carry the admin's bearer token, so files are always fetched this way, never opened by URL. */
+export async function apiFetchBlob(path: string, params?: RequestOptions["params"]): Promise<Blob> {
+  const doFetch = () => {
+    const headers: Record<string, string> = { ...EXTRA_HEADERS };
+    const token = getAccessToken();
+    if (token) headers.Authorization = `Bearer ${token}`;
+    return fetch(buildUrl(path, params), { headers, cache: "no-store" });
+  };
+
+  let response = await doFetch();
+  if (response.status === 401) {
+    if (await tryRefreshToken()) {
+      response = await doFetch();
+    } else {
+      clearTokens();
+      if (typeof window !== "undefined") window.location.href = "/login";
+      throw new ApiError(401, "Not authenticated");
+    }
+  }
+  if (!response.ok) throw new ApiError(response.status, `Request failed with status ${response.status}`);
+  return response.blob();
+}
+
 export const apiClient = {
   get: <T>(path: string, params?: RequestOptions["params"]) =>
     apiFetch<T>(path, { method: "GET", params }),

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { RotateCcw } from "lucide-react";
+import { Globe, RotateCcw } from "lucide-react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonClasses } from "@/components/ui/button";
@@ -60,7 +60,10 @@ export function QueueTable({
               )}
             </TableCell>
             <TableCell>
-              <Badge tone="muted">{CALL_PURPOSE_LABELS[schedule.call_purpose]}</Badge>
+              <Badge tone="muted" className={schedule.call_purpose === "web_enquiry" ? "gap-1" : undefined}>
+                {schedule.call_purpose === "web_enquiry" && <Globe size={12} aria-hidden="true" />}
+                {CALL_PURPOSE_LABELS[schedule.call_purpose]}
+              </Badge>
             </TableCell>
             <TableCell>
               <Badge tone={STATUS_TONE[schedule.status]}>{CALL_SCHEDULE_STATUS_LABELS[schedule.status]}</Badge>
