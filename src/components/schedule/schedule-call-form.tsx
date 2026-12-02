@@ -42,6 +42,18 @@ function normalizePhone(raw: string): string | null {
   return /^\+\d{8,15}$/.test(e164) ? e164 : null;
 }
 
+/** Restricts person name input to alphabets and spaces only (no numbers or symbols). */
+function sanitizeName(raw: string): string {
+  return raw.replace(/[^a-zA-Z ]/g, "");
+}
+
+/** Restricts phone input to digits (0-9) and an optional leading `+` for country codes. */
+function sanitizePhone(raw: string): string {
+  const hasLeadingPlus = raw.trimStart().startsWith("+");
+  const digitsOnly = raw.replace(/\D/g, "");
+  return hasLeadingPlus ? `+${digitsOnly}` : digitsOnly;
+}
+
 export function ScheduleCallForm({ initialPersonId }: { initialPersonId?: string }) {
   const router = useRouter();
   const [mode, setMode] = useState<PersonMode>("existing");
@@ -160,7 +172,7 @@ export function ScheduleCallForm({ initialPersonId }: { initialPersonId?: string
         try {
           const person = await createPerson.mutateAsync({
             phone_number: normalizedPhone,
-            full_name: newName.trim() || undefined,
+            full_name: newName.trim().replace(/\s+/g, " ") || undefined,
           });
           targetPersonId = person.id;
           setCreatedPersonId(person.id);
@@ -283,7 +295,7 @@ export function ScheduleCallForm({ initialPersonId }: { initialPersonId?: string
                 placeholder="+919876543210 or 9876543210"
                 value={newPhone}
                 onChange={(e) => {
-                  setNewPhone(e.target.value);
+                  setNewPhone(sanitizePhone(e.target.value));
                   setCreatedPersonId("");
                 }}
               />
@@ -301,7 +313,12 @@ export function ScheduleCallForm({ initialPersonId }: { initialPersonId?: string
             </div>
             <div className="flex flex-col gap-1.5">
               <Label htmlFor="new-person-name" className="text-base">Name (optional)</Label>
-              <Input id="new-person-name" value={newName} onChange={(e) => setNewName(e.target.value)} />
+              <Input
+                id="new-person-name"
+                value={newName}
+                onChange={(e) => setNewName(sanitizeName(e.target.value))}
+              />
+              <p className="text-xs text-muted-foreground">Only alphabets and spaces are allowed.</p>
             </div>
           </div>
         )}
