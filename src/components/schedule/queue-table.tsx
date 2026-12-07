@@ -53,7 +53,7 @@ export function QueueTable({
                   {schedule.person_full_name}
                 </Link>
               ) : (
-                "—"
+                "None"
               )}
               {schedule.person_phone_number && (
                 <p className="text-xs text-muted-foreground">{schedule.person_phone_number}</p>

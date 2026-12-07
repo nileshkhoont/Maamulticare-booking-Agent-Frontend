@@ -154,7 +154,7 @@ function AppointmentsPageInner() {
                         {appointment.person_full_name}
                       </Link>
                     ) : (
-                      "—"
+                      "None"
                     )}
                     {appointment.person_phone_number && (
                       <p className="text-xs text-muted-foreground">{appointment.person_phone_number}</p>
