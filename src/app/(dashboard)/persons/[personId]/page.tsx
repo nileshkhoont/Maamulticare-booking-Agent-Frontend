@@ -32,9 +32,9 @@ export default function PersonDetailPage() {
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
           <h2 className="truncate text-xl font-semibold tracking-tight sm:text-2xl">
-            {person.full_name || person.phone_number}
+            {person.full_name || "None"}
           </h2>
-          {person.full_name && <p className="text-sm text-muted-foreground">{person.phone_number}</p>}
+          <p className="text-sm text-muted-foreground">{person.phone_number}</p>
         </div>
         <Button onClick={() => setDialogOpen(true)} className="shrink-0">
           Book appointment
