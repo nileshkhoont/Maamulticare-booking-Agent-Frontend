@@ -146,7 +146,7 @@ function CallsPageInner() {
                         {call.person_full_name}
                       </Link>
                     ) : (
-                      "—"
+                      "None"
                     )}
                     {call.person_phone_number && (
                       <p className="text-xs text-muted-foreground">{call.person_phone_number}</p>
