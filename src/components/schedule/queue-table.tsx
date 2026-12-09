@@ -20,6 +20,19 @@ const STATUS_TONE: Record<CallScheduleStatus, "success" | "warning" | "destructi
   cancelled: "destructive",
 };
 
+// Mirrors the backend's scheduled_call_retry_max_attempts (3 calls = first call + 2 retries) for
+// admin-scheduled, callback and website-enquiry calls. Reminder calls retry differently, so no
+// retry note is shown for them.
+const MAX_AUTO_RETRIES = 2;
+const AUTO_RETRY_PURPOSES = new Set(["admin_scheduled", "person_requested_callback", "web_enquiry"]);
+
+function retryNote(schedule: CallSchedule): string | null {
+  const attempt = schedule.attempt_number ?? 1;
+  if (attempt < 2 || !AUTO_RETRY_PURPOSES.has(schedule.call_purpose)) return null;
+  if (schedule.status !== "pending" && schedule.status !== "in_progress") return null;
+  return `Retry ${attempt - 1} of ${MAX_AUTO_RETRIES}`;
+}
+
 export function QueueTable({
   items,
   fillHeight,
@@ -67,6 +80,7 @@ export function QueueTable({
             </TableCell>
             <TableCell>
               <Badge tone={STATUS_TONE[schedule.status]}>{CALL_SCHEDULE_STATUS_LABELS[schedule.status]}</Badge>
+              {retryNote(schedule) && <p className="mt-1 text-xs text-muted-foreground">{retryNote(schedule)}</p>}
             </TableCell>
             <TableCell className="max-w-xs truncate" title={schedule.notes ?? undefined}>
               {schedule.notes ?? "—"}
