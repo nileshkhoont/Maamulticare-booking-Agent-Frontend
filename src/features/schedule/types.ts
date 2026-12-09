@@ -13,6 +13,8 @@ export interface CallSchedule {
   admin_instructions?: string | null;
   notes?: string | null;
   status: CallScheduleStatus;
+  /** 1 = first call; 2 and 3 = automatic retries after the earlier attempt didn't connect. */
+  attempt_number?: number;
   created_by?: string | null;
   edesy_call_id?: string | null;
   created_at: string;

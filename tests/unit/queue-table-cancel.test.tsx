@@ -26,16 +26,39 @@ function json(status: number, body: unknown): Response {
   return new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 }
 
-function renderTable() {
+function renderTable(items: CallSchedule[] = [PENDING]) {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const invalidate = vi.spyOn(queryClient, "invalidateQueries");
   render(
     <QueryClientProvider client={queryClient}>
-      <QueueTable items={[PENDING]} />
+      <QueueTable items={items} />
     </QueryClientProvider>,
   );
   return { invalidate };
 }
+
+describe("Schedule queue — finished calls", () => {
+  afterEach(() => cleanup());
+
+  it.each([
+    ["no_response", "No Response"],
+    ["missed", "Missed"],
+  ] as const)("a %s row shows its badge and the Re-schedule button", (status, label) => {
+    renderTable([{ ...PENDING, status, attempt_number: 3 }]);
+
+    expect(screen.getByText(label)).toBeTruthy();
+    const reschedule = screen.getByRole("link", { name: /Re-schedule/ });
+    expect(reschedule.getAttribute("href")).toBe("/schedule/new?person_id=person-1");
+    expect(screen.queryByRole("button", { name: "Cancel" })).toBeNull();
+    // The retry note is only for calls still in the queue.
+    expect(screen.queryByText(/Retry \d of 2/)).toBeNull();
+  });
+
+  it("a pending row has no Re-schedule button", () => {
+    renderTable();
+    expect(screen.queryByRole("link", { name: /Re-schedule/ })).toBeNull();
+  });
+});
 
 describe("Schedule queue — Cancel button", () => {
   afterEach(() => {

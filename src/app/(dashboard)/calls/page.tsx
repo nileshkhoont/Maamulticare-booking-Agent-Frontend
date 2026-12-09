@@ -21,7 +21,7 @@ import { CallStatusBadge } from "@/components/calls/call-status-badge";
 import { CallDetailModal } from "@/components/calls/call-detail-modal";
 import { useCalls } from "@/features/calls/hooks";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
-import { CALL_OUTCOME_LABELS, CALL_TYPE_LABELS } from "@/lib/constants";
+import { CALL_OUTCOME_LABELS, CALL_STATUS_LABELS, CALL_TYPE_LABELS } from "@/lib/constants";
 import { formatDateTime, formatDuration, istDateInputEndOfDayToUtcIso, istDateInputToUtcIso } from "@/lib/utils";
 import type { CallOutcome, CallStatus, CallType } from "@/types/enums";
 
@@ -222,8 +222,9 @@ function CallsPageInner() {
             onChange={(e) => setDraft((d) => ({ ...d, callStatus: e.target.value as CallStatus | "" }))}
           >
             <option value="">All statuses</option>
-            <option value="answered">Answered</option>
-            <option value="busy">Busy</option>
+            {Object.entries(CALL_STATUS_LABELS).map(([value, label]) => (
+              <option key={value} value={value}>{label}</option>
+            ))}
           </Select>
         </div>
         <div className="flex flex-col gap-1.5">

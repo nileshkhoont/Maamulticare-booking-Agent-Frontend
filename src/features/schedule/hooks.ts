@@ -4,7 +4,7 @@ import type { CallPurpose, CallScheduleStatus } from "@/types/enums";
 import type { CallScheduleCreatePayload } from "./types";
 
 export function useCallSchedules(params: {
-  status?: CallScheduleStatus;
+  statuses?: CallScheduleStatus[];
   call_purpose?: CallPurpose;
   q?: string;
   date_from?: string;

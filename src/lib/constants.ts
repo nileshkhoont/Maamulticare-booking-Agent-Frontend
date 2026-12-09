@@ -22,15 +22,26 @@ export const CALL_TYPE_LABELS: Record<string, string> = {
 export const CALL_STATUS_LABELS: Record<string, string> = {
   answered: "Answered",
   busy: "Busy",
+  no_answer: "No Answer",
+  line_busy: "Line Busy",
+  failed: "Failed",
 };
 
 export const CALL_OUTCOME_LABELS: Record<string, string> = {
-  appointment_booked: "Appointment Booked",
-  appointment_rescheduled: "Appointment Rescheduled",
-  appointment_confirmed: "Appointment Confirmed",
-  confirmation_declined: "Confirmation Declined",
+  success: "Success",
+  not_interested: "Not Interested",
   callback_requested: "Callback Requested",
-  no_action_taken: "No Action Taken",
+  no_decision: "No Decision",
+  no_response: "No Response",
+  no_answer: "No Answer",
+  voicemail: "Voicemail",
+  busy: "Busy",
+  failed: "Failed",
+  call_time_limit: "Call Time Limit",
+  wrong_number: "Wrong Number",
+  do_not_call: "Do Not Call",
+  transferred: "Transferred",
+  other: "Other",
 };
 
 export const APPOINTMENT_STATUS_LABELS: Record<string, string> = {
@@ -66,6 +77,7 @@ export const CALL_SCHEDULE_STATUS_LABELS: Record<string, string> = {
   in_progress: "In Progress",
   completed: "Completed",
   missed: "Missed",
+  no_response: "No Response",
   cancelled: "Cancelled",
 };
 

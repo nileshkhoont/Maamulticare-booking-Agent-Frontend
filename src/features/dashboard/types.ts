@@ -8,4 +8,5 @@ export interface DashboardStats {
   admin_scheduled_calls: number;
   agent_scheduled_calls: number;
   missed_calls: number;
+  no_response_calls?: number;
 }
