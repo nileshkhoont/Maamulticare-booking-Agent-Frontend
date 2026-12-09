@@ -9,6 +9,7 @@ const STATUS_TONE: Record<CallScheduleStatus, "success" | "warning" | "destructi
   in_progress: "warning",
   completed: "success",
   missed: "destructive",
+  no_response: "destructive",
   cancelled: "destructive",
 };
 

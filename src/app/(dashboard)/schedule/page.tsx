@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Plus, Search } from "lucide-react";
 import { buttonClasses } from "@/components/ui/button";
-import { Select } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
@@ -23,16 +22,31 @@ import { CALL_SCHEDULE_STATUS_LABELS } from "@/lib/constants";
 import type { CallPurpose, CallScheduleStatus } from "@/types/enums";
 
 interface QueueFilters {
-  status: CallScheduleStatus | "";
+  // No status ticked = every status.
+  statuses: CallScheduleStatus[];
   dateFrom: string;
   dateTo: string;
 }
 
-const EMPTY_FILTERS: QueueFilters = { status: "", dateFrom: "", dateTo: "" };
+const EMPTY_FILTERS: QueueFilters = { statuses: [], dateFrom: "", dateTo: "" };
 
-// The date range counts as ONE active filter however many of its ends are set.
+// Calls that need the admin's attention — the page's default view.
+const DEFAULT_STATUSES: CallScheduleStatus[] = ["missed", "no_response"];
+
+// The ticked statuses count as ONE active filter, as does the date range however many of its ends
+// are set.
 function countActiveFilters(filters: QueueFilters, callPurpose: CallPurpose | "") {
-  return (filters.status ? 1 : 0) + (filters.dateFrom || filters.dateTo ? 1 : 0) + (callPurpose ? 1 : 0);
+  return (
+    (filters.statuses.length > 0 ? 1 : 0) + (filters.dateFrom || filters.dateTo ? 1 : 0) + (callPurpose ? 1 : 0)
+  );
+}
+
+function parseStatuses(raw: string | null): CallScheduleStatus[] {
+  if (!raw) return [];
+  return raw
+    .split(",")
+    .map((s) => s.trim())
+    .filter((s): s is CallScheduleStatus => s in CALL_SCHEDULE_STATUS_LABELS);
 }
 
 export default function SchedulePage() {
@@ -46,15 +60,15 @@ export default function SchedulePage() {
 function SchedulePageInner() {
   const searchParams = useSearchParams();
   const [search, setSearch] = useState("");
-  // Opens on the Missed queue, all dates — missed calls are historical, so no default date range.
-  // Arriving from an Overview stat tile (`?status=` and/or `?call_purpose=`) overrides that
+  // Opens on the Missed + No Response queue, all dates — these are historical, so no default date
+  // range. Arriving from an Overview stat tile (`?status=` and/or `?call_purpose=`) overrides that
   // default instead, so the admin sees every row behind the count they just clicked.
-  const queryStatus = searchParams.get("status") as CallScheduleStatus | null;
+  const queryStatuses = parseStatuses(searchParams.get("status"));
   const queryCallPurpose = searchParams.get("call_purpose") as CallPurpose | null;
   const [filters, setFilters] = useState<QueueFilters>(() =>
-    queryStatus || queryCallPurpose
-      ? { ...EMPTY_FILTERS, status: queryStatus ?? "" }
-      : { ...EMPTY_FILTERS, status: "missed" }
+    queryStatuses.length > 0 || queryCallPurpose
+      ? { ...EMPTY_FILTERS, statuses: queryStatuses }
+      : { ...EMPTY_FILTERS, statuses: DEFAULT_STATUSES }
   );
   const [callPurpose, setCallPurpose] = useState<CallPurpose | "">(queryCallPurpose ?? "");
   const [draft, setDraft] = useState<QueueFilters>(EMPTY_FILTERS);
@@ -63,7 +77,7 @@ function SchedulePageInner() {
   const debouncedSearch = useDebouncedValue(search);
 
   const { data, isLoading, isError } = useCallSchedules({
-    status: filters.status || undefined,
+    statuses: filters.statuses,
     call_purpose: callPurpose || undefined,
     q: debouncedSearch || undefined,
     date_from: filters.dateFrom ? istDateInputToUtcIso(filters.dateFrom) : undefined,
@@ -81,7 +95,7 @@ function SchedulePageInner() {
     setFilters(draft);
     // Not an editable dialog field — "Clear all" (which empties draft down to EMPTY_FILTERS)
     // should still drop it, since it's a filter as far as the admin can tell.
-    if (draft.status === "" && !draft.dateFrom && !draft.dateTo) {
+    if (draft.statuses.length === 0 && !draft.dateFrom && !draft.dateTo) {
       setCallPurpose("");
     }
     setPage(1);
@@ -161,20 +175,30 @@ function SchedulePageInner() {
             onChange={(e) => setDraft((d) => ({ ...d, dateTo: e.target.value }))}
           />
         </div>
-        <div className="flex flex-col gap-1.5 sm:col-span-2">
-          <Label>Status</Label>
-          <Select
-            value={draft.status}
-            onChange={(e) => setDraft((d) => ({ ...d, status: e.target.value as CallScheduleStatus | "" }))}
-          >
-            <option value="">All statuses</option>
-            {Object.entries(CALL_SCHEDULE_STATUS_LABELS).map(([value, label]) => (
-              <option key={value} value={value}>
+        <fieldset className="flex flex-col gap-1.5 sm:col-span-2">
+          <legend className="mb-1.5 text-sm font-medium leading-none">Status</legend>
+          <div className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3">
+            {(Object.entries(CALL_SCHEDULE_STATUS_LABELS) as [CallScheduleStatus, string][]).map(([value, label]) => (
+              <label key={value} className="flex cursor-pointer items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  className="h-4 w-4 cursor-pointer rounded border-border accent-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+                  checked={draft.statuses.includes(value)}
+                  onChange={(e) =>
+                    setDraft((d) => ({
+                      ...d,
+                      statuses: e.target.checked
+                        ? [...d.statuses, value]
+                        : d.statuses.filter((s) => s !== value),
+                    }))
+                  }
+                />
                 {label}
-              </option>
+              </label>
             ))}
-          </Select>
-        </div>
+          </div>
+          <p className="text-xs text-muted-foreground">Leave all unticked to show every status.</p>
+        </fieldset>
       </FilterDialog>
     </div>
   );

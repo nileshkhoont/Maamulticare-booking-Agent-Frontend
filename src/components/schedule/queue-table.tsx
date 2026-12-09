@@ -17,6 +17,7 @@ const STATUS_TONE: Record<CallScheduleStatus, "success" | "warning" | "destructi
   in_progress: "warning",
   completed: "success",
   missed: "destructive",
+  no_response: "destructive",
   cancelled: "destructive",
 };
 
@@ -96,7 +97,7 @@ export function QueueTable({
                   Cancel
                 </Button>
               )}
-              {schedule.status === "missed" && (
+              {(schedule.status === "missed" || schedule.status === "no_response") && (
                 <Link
                   href={`/schedule/new?person_id=${schedule.person_id}`}
                   className={buttonClasses("outline", "sm")}
