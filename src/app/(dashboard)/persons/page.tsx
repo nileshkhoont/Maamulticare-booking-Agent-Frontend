@@ -69,6 +69,7 @@ export default function PersonsPage() {
               <TableRow>
                 <TableHead>Name</TableHead>
                 <TableHead>Phone</TableHead>
+                <TableHead>Location</TableHead>
                 <TableHead>Email</TableHead>
                 <TableHead>Added</TableHead>
               </TableRow>
@@ -82,6 +83,7 @@ export default function PersonsPage() {
                     </Link>
                   </TableCell>
                   <TableCell>{person.phone_number}</TableCell>
+                  <TableCell>{person.current_location || "—"}</TableCell>
                   <TableCell>{person.email ?? "—"}</TableCell>
                   <TableCell>{formatDate(person.created_at)}</TableCell>
                 </TableRow>

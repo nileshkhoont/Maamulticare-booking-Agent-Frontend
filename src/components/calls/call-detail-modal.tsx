@@ -23,7 +23,8 @@ import type { Appointment } from "@/features/appointments/types";
  * row object already loaded there (guaranteed to match the table column, no separate fetch).
  * When present, its date & time and status show as their own rows in the details grid, right
  * after Person. Opened from the Calls table, `appointment` is omitted and neither row appears —
- * appointment info was explicitly asked to be Appointments-context only.
+ * appointment info was explicitly asked to be Appointments-context only. The person's Location
+ * (Person.current_location) shows right after Person in both contexts.
  */
 export function CallDetailModal({
   callId,
@@ -71,6 +72,8 @@ export function CallDetailModal({
                 "—"
               )}
             </dd>
+            <dt className="text-muted-foreground">Location</dt>
+            <dd>{person?.current_location || "—"}</dd>
             {appointment && (
               <>
                 <dt className="text-muted-foreground">Appointment date &amp; time</dt>

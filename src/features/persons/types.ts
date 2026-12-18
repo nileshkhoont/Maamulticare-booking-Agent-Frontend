@@ -17,6 +17,8 @@ export interface Person {
   address?: Address | null;
   preferred_language?: string | null;
   notes?: string | null;
+  // Where the patient said they are (saved from calls / the website form); read-only.
+  current_location?: string | null;
   created_at: string;
   updated_at: string;
 }
