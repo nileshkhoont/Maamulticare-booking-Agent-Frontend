@@ -97,7 +97,7 @@ export function CallDetailModal({
 
           <div>
             <h3 className="mb-2 text-sm font-medium text-muted-foreground">Recording</h3>
-            <RecordingPlayer url={call.recording_url} />
+            <RecordingPlayer callId={call.id} provider={call.provider} url={call.recording_url} />
           </div>
 
           <div>

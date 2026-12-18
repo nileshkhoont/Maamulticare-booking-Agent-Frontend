@@ -1,4 +1,4 @@
-import { apiClient } from "@/lib/api-client";
+import { apiClient, apiFetchBlob } from "@/lib/api-client";
 import type { Page } from "@/types/common";
 import type { CallOutcome, CallStatus, CallType } from "@/types/enums";
 import type { Call } from "./types";
@@ -18,4 +18,6 @@ export interface CallFilters {
 export const callsApi = {
   list: (params: CallFilters) => apiClient.get<Page<Call>>("/calls", params as Record<string, string>),
   get: (id: string) => apiClient.get<Call>(`/calls/${id}`),
+  /** A Sarvam call's recording, fetched with the admin's token (it is never a public link). */
+  recording: (id: string) => apiFetchBlob(`/calls/${id}/recording`),
 };

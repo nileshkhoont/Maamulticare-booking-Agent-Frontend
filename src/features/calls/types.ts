@@ -1,5 +1,8 @@
 import type { CallOutcome, CallStatus, CallType, Direction } from "@/types/enums";
 
+/** Which voice platform handled the call: "edesy" only for calls made before the switch to Sarvam. */
+export type VoiceProvider = "edesy" | "sarvam";
+
 export interface Call {
   id: string;
   call_schedule_id?: string | null;
@@ -15,8 +18,11 @@ export interface Call {
   duration_seconds?: number | null;
   transcript?: string | null;
   transcript_summary?: string | null;
+  /** Old Edesy calls only — a Sarvam call's recording is streamed by GET /calls/{id}/recording. */
   recording_url?: string | null;
-  edesy_call_id?: string | null;
+  provider?: VoiceProvider | null;
+  provider_call_id?: string | null;
+  provider_conversation_id?: string | null;
   outcome?: CallOutcome | null;
   created_at: string;
 }

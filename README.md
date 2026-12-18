@@ -1,7 +1,7 @@
 # AI Calling Agent — Frontend
 
 Next.js 15 (App Router) + TypeScript admin dashboard. Talks only to this project's FastAPI
-backend (`NEXT_PUBLIC_API_BASE_URL`) — never to Edesy directly; the Edesy API key stays
+backend (`NEXT_PUBLIC_API_BASE_URL`) — never calls Sarvam directly; the Sarvam API key stays
 server-side only, inside the backend.
 
 ## Setup

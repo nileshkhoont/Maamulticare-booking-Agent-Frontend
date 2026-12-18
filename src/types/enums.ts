@@ -7,7 +7,7 @@ export type CallType = "inbound" | "outbound_admin_scheduled" | "outbound_remind
 export type Direction = "inbound" | "outbound";
 // busy = picked up and asked to be called later; line_busy = the phone line itself was busy.
 export type CallStatus = "answered" | "busy" | "no_answer" | "line_busy" | "failed";
-// Edesy's call outcome (its "Outcome" column), mapped by the backend.
+// The call's outcome as reported by the voice agent, mapped by the backend.
 export type CallOutcome =
   | "success"
   | "not_interested"

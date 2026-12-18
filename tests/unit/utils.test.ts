@@ -24,6 +24,15 @@ describe("parseTranscript", () => {
     ]);
   });
 
+  it("reads a Sarvam transcript: agent/user lines in Gujarati, with ': ' inside the text", () => {
+    const transcript = "agent: નમસ્તે! હું મા મલ્ટીકેર હોસ્પિટલથી બોલું છું.\nuser: હા, બોલો.\nagent: સમય: સવારે 10 વાગ્યે";
+    expect(parseTranscript(transcript)).toEqual([
+      { role: "agent", content: "નમસ્તે! હું મા મલ્ટીકેર હોસ્પિટલથી બોલું છું." },
+      { role: "user", content: "હા, બોલો." },
+      { role: "agent", content: "સમય: સવારે 10 વાગ્યે" },
+    ]);
+  });
+
   it("falls back to 'unknown' role for a line with no separator", () => {
     expect(parseTranscript("garbled line")).toEqual([{ role: "unknown", content: "garbled line" }]);
   });

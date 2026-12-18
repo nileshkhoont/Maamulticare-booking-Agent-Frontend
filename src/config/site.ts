@@ -26,9 +26,8 @@ export const siteConfig = {
 /** The single, large page title shown in Topbar — the ONLY place a page's own name is now
  * rendered (list/settings pages no longer repeat it again as an <h1>; see per-page changes).
  * More granular than `nav` on purpose: every settings sub-page needs its own distinct title
- * (previously there was no Topbar match for /settings/admins or /settings/voice-agent at all,
- * since siteConfig.nav only lists the group's first page — that left the Topbar blank on those
- * two routes). Sorted longest-href-first by pageTitleFor() below so the most specific match wins
+ * (previously there was no Topbar match for /settings/admins at all, since siteConfig.nav only
+ * lists the group's first page — that left the Topbar blank on that route). Sorted longest-href-first by pageTitleFor() below so the most specific match wins
  * (e.g. "/settings/admins" over the plain "/settings/business-config" entry never even applies).
  */
 export const pageTitles = [
@@ -41,7 +40,6 @@ export const pageTitles = [
   { href: "/persons", title: "Persons" },
   { href: "/settings/business-config", title: "Business Hours" },
   { href: "/settings/admins", title: "Admins" },
-  { href: "/settings/voice-agent", title: "Voice Agent" },
 ];
 
 export function pageTitleFor(pathname: string): string | undefined {

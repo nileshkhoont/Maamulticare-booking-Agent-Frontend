@@ -12,7 +12,9 @@ test("admin can log in and reach the overview page", async ({ page }) => {
   await page.getByLabel("Password").fill(process.env.E2E_ADMIN_PASSWORD ?? "change-me-now");
   await page.getByRole("button", { name: "Sign in" }).click();
 
-  await expect(page.getByText("Overview")).toBeVisible();
+  // The page title, not the sidebar link of the same name. Generous wait: a dev server compiles
+  // the dashboard on its first visit.
+  await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText("Booked Appointments")).toBeVisible();
 });
 

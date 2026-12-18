@@ -27,7 +27,7 @@ export function NavLinks({
       {siteConfig.nav.map((item) => {
         // Compare the first path segment, not the whole href — "Settings" (href
         // "/settings/business-config") must stay highlighted on every settings sub-page
-        // (/settings/admins, /settings/voice-agent too), not just its own default landing page.
+        // (/settings/admins too), not just its own default landing page.
         const active =
           item.href === "/"
             ? pathname === "/"

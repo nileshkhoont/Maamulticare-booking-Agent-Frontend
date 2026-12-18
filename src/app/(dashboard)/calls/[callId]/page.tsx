@@ -62,7 +62,7 @@ export default function CallDetailPage() {
       <Card className="mb-4">
         <CardContent className="pt-6">
           <h2 className="mb-3 text-sm font-medium text-muted-foreground">Recording</h2>
-          <RecordingPlayer url={call.recording_url} />
+          <RecordingPlayer callId={call.id} provider={call.provider} url={call.recording_url} />
         </CardContent>
       </Card>
 
