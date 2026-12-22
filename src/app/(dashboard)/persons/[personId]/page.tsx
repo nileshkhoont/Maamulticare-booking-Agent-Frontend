@@ -43,6 +43,8 @@ export default function PersonDetailPage() {
 
       <Card className="mb-6">
         <CardContent className="grid grid-cols-1 gap-x-4 gap-y-2 pt-6 text-sm sm:grid-cols-2">
+          <span className="text-muted-foreground">City</span>
+          <span>{person.address?.city ?? "—"}</span>
           <span className="text-muted-foreground">Email</span>
           <span>{person.email ?? "—"}</span>
           <span className="text-muted-foreground">Alternate phone</span>

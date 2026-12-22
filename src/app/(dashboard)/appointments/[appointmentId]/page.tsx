@@ -48,13 +48,23 @@ export default function AppointmentDetailPage() {
           </div>
 
           {person && (
-            <p className="text-sm text-muted-foreground">
-              For{" "}
-              <a href={`/persons/${person.id}`} className="text-foreground hover:underline">
-                {person.full_name || person.phone_number}
-              </a>
-              {person.full_name && ` (${person.phone_number})`}
-            </p>
+            <div className="flex flex-col gap-1 text-sm text-muted-foreground">
+              <p>
+                For{" "}
+                <a href={`/persons/${person.id}`} className="text-foreground hover:underline">
+                  {person.full_name || person.phone_number}
+                </a>
+                {person.full_name && ` (${person.phone_number})`}
+              </p>
+              {(appointment.person_city || person.address?.city) && (
+                <p>
+                  City:{" "}
+                  <span className="text-foreground">
+                    {appointment.person_city ?? person.address?.city}
+                  </span>
+                </p>
+              )}
+            </div>
           )}
 
           {appointment.notes && <p className="text-sm">{appointment.notes}</p>}

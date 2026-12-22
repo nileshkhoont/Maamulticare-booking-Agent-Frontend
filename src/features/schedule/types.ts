@@ -5,6 +5,7 @@ export interface CallSchedule {
   person_id: string;
   person_full_name?: string | null;
   person_phone_number?: string | null;
+  person_city?: string | null;
   appointment_id?: string | null;
   scheduled_at: string;
   call_purpose: CallPurpose;

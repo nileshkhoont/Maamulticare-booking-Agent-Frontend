@@ -37,7 +37,7 @@ export default function PersonsPage() {
           <div className="relative w-full max-w-sm">
             <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <Input
-              placeholder="Search by name or phone number"
+              placeholder="Search by name, phone, or city"
               value={search}
               onChange={(e) => {
                 setSearch(e.target.value);
@@ -69,6 +69,7 @@ export default function PersonsPage() {
               <TableRow>
                 <TableHead>Name</TableHead>
                 <TableHead>Phone</TableHead>
+                <TableHead>City</TableHead>
                 <TableHead>Email</TableHead>
                 <TableHead>Added</TableHead>
               </TableRow>
@@ -82,6 +83,7 @@ export default function PersonsPage() {
                     </Link>
                   </TableCell>
                   <TableCell>{person.phone_number}</TableCell>
+                  <TableCell>{person.address?.city ?? "—"}</TableCell>
                   <TableCell>{person.email ?? "—"}</TableCell>
                   <TableCell>{formatDate(person.created_at)}</TableCell>
                 </TableRow>

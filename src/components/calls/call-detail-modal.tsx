@@ -71,6 +71,8 @@ export function CallDetailModal({
                 "—"
               )}
             </dd>
+            <dt className="text-muted-foreground">City</dt>
+            <dd>{call.person_city ?? person?.address?.city ?? "—"}</dd>
             {appointment && (
               <>
                 <dt className="text-muted-foreground">Appointment date &amp; time</dt>

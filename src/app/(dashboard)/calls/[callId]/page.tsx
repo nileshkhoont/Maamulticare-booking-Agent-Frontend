@@ -43,6 +43,8 @@ export default function CallDetailPage() {
                     {person.full_name ? `${person.full_name} (${person.phone_number})` : person.phone_number}
                   </a>
                 </dd>
+                <dt className="text-muted-foreground">City</dt>
+                <dd>{call.person_city ?? person.address?.city ?? "—"}</dd>
               </>
             )}
             {call.appointment_id && (

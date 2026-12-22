@@ -26,5 +26,6 @@ export interface PersonCreatePayload {
   phone_number: string;
   alternate_phone?: string;
   email?: string;
+  address?: Address;
   notes?: string;
 }

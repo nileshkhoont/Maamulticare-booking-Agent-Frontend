@@ -82,7 +82,7 @@ export default function WebEnquiriesPage() {
             <div className="relative w-full max-w-sm">
               <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <Input
-                placeholder="Search by name or phone number"
+                placeholder="Search by name, phone, or city"
                 value={search}
                 onChange={(e) => {
                   setSearch(e.target.value);
@@ -119,6 +119,7 @@ export default function WebEnquiriesPage() {
               <TableRow>
                 <TableHead>Submitted</TableHead>
                 <TableHead>Person</TableHead>
+                <TableHead>City</TableHead>
                 <TableHead>Form</TableHead>
                 <TableHead>Topic</TableHead>
                 <TableHead>AI call</TableHead>
@@ -135,6 +136,7 @@ export default function WebEnquiriesPage() {
                     </Link>
                     <p className="text-xs text-muted-foreground">{enquiry.phone_number}</p>
                   </TableCell>
+                  <TableCell>{enquiry.location || enquiry.person_city || enquiry.country || "—"}</TableCell>
                   <TableCell>
                     <Badge tone="muted">{WEB_ENQUIRY_FORM_LABELS[enquiry.form_type] ?? enquiry.form_type}</Badge>
                   </TableCell>

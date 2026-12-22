@@ -51,6 +51,7 @@ export interface WebEnquiry {
   consent_at: string;
   person_id: string;
   person_created: boolean;
+  person_city?: string | null;
   call_decision: WebEnquiryCallDecision;
   call_schedule_id?: string | null;
   call_status?: CallScheduleStatus | null;

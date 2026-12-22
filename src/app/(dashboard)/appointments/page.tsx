@@ -102,7 +102,7 @@ function AppointmentsPageInner() {
             <div className="relative w-full max-w-sm">
               <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <Input
-                placeholder="Search by person name or phone number"
+                placeholder="Search by name, phone, or city"
                 value={search}
                 onChange={(e) => {
                   setSearch(e.target.value);
@@ -135,6 +135,7 @@ function AppointmentsPageInner() {
               <TableRow>
                 <TableHead>Appointment Date &amp; time</TableHead>
                 <TableHead>Person</TableHead>
+                <TableHead>City</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead>Source</TableHead>
                 <TableHead />
@@ -160,6 +161,7 @@ function AppointmentsPageInner() {
                       <p className="text-xs text-muted-foreground">{appointment.person_phone_number}</p>
                     )}
                   </TableCell>
+                  <TableCell>{appointment.person_city ?? "—"}</TableCell>
                   <TableCell>
                     <Badge tone={APPOINTMENT_STATUS_TONE[appointment.status]}>
                       {APPOINTMENT_STATUS_LABELS[appointment.status]}

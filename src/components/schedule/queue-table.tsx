@@ -51,6 +51,7 @@ export function QueueTable({
         <TableRow>
           <TableHead>Scheduled for</TableHead>
           <TableHead>Person</TableHead>
+          <TableHead>City</TableHead>
           <TableHead>Purpose</TableHead>
           <TableHead>Status</TableHead>
           <TableHead>Notes</TableHead>
@@ -73,6 +74,7 @@ export function QueueTable({
                 <p className="text-xs text-muted-foreground">{schedule.person_phone_number}</p>
               )}
             </TableCell>
+            <TableCell>{schedule.person_city ?? "—"}</TableCell>
             <TableCell>
               <Badge tone="muted" className={schedule.call_purpose === "web_enquiry" ? "gap-1" : undefined}>
                 {schedule.call_purpose === "web_enquiry" && <Globe size={12} aria-hidden="true" />}

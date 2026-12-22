@@ -14,6 +14,7 @@ import { ApiError } from "@/lib/api-client";
 const schema = z.object({
   full_name: z.string().optional(),
   phone_number: z.string().min(6, "Enter a valid phone number (E.164, e.g. +919876543210)"),
+  city: z.string().optional(),
   email: z.string().email().optional().or(z.literal("")),
   notes: z.string().optional(),
 });
@@ -30,8 +31,15 @@ export function PersonFormDialog({ open, onClose }: { open: boolean; onClose: ()
   } = useForm<FormValues>({ resolver: zodResolver(schema) });
 
   function onSubmit(values: FormValues) {
+    const trimmedCity = values.city?.trim();
     createPerson.mutate(
-      { ...values, full_name: values.full_name || undefined, email: values.email || undefined },
+      {
+        full_name: values.full_name || undefined,
+        phone_number: values.phone_number,
+        email: values.email || undefined,
+        notes: values.notes || undefined,
+        address: trimmedCity ? { city: trimmedCity } : undefined,
+      },
       {
         onSuccess: () => {
           reset();
@@ -58,6 +66,10 @@ export function PersonFormDialog({ open, onClose }: { open: boolean; onClose: ()
           <Label htmlFor="phone_number">Phone number</Label>
           <Input id="phone_number" placeholder="+919876543210" {...register("phone_number")} />
           {errors.phone_number && <p className="text-xs text-destructive">{errors.phone_number.message}</p>}
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="city">City (optional)</Label>
+          <Input id="city" placeholder="Ahmedabad" {...register("city")} />
         </div>
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="email">Email (optional)</Label>
