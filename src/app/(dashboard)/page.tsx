@@ -12,6 +12,7 @@ import {
   Bot,
   PhoneMissed,
   PhoneOff,
+  Flag,
   type LucideIcon,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -40,6 +41,7 @@ export default function OverviewPage() {
     { label: "Agent Scheduled Calls", value: data.agent_scheduled_calls, icon: Bot, tone: "secondary", href: "/schedule?call_purpose=person_requested_callback" },
     { label: "Missed Calls", value: data.missed_calls, icon: PhoneMissed, tone: "destructive", href: "/schedule?status=missed" },
     { label: "No Response", value: data.no_response_calls ?? 0, icon: PhoneOff, tone: "destructive", href: "/schedule?status=no_response" },
+    { label: "Emergency Calls", value: data.red_flag_calls ?? 0, icon: Flag, tone: "destructive", href: "/calls?is_emergency=true" },
   ];
 
   const toneClasses: Record<(typeof tiles)[number]["tone"], string> = {

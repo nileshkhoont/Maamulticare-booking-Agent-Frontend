@@ -3,7 +3,7 @@
 import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Search } from "lucide-react";
+import { Flag, Search } from "lucide-react";
 import { Select } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -31,9 +31,19 @@ interface CallFilters {
   callType: CallType | "";
   callStatus: CallStatus | "";
   outcome: CallOutcome | "";
+  location: string;
+  isEmergency: boolean;
 }
 
-const EMPTY_CALL_FILTERS: CallFilters = { dateFrom: "", dateTo: "", callType: "", callStatus: "", outcome: "" };
+const EMPTY_CALL_FILTERS: CallFilters = {
+  dateFrom: "",
+  dateTo: "",
+  callType: "",
+  callStatus: "",
+  outcome: "",
+  location: "",
+  isEmergency: false,
+};
 
 function countActiveFilters(filters: CallFilters) {
   return Object.values(filters).filter(Boolean).length;
@@ -50,11 +60,16 @@ export default function CallsPage() {
 function CallsPageInner() {
   const searchParams = useSearchParams();
   const [search, setSearch] = useState("");
-  // Arriving with a `?call_type=` from an Overview stat tile pre-selects that call type, matching
-  // the all-time count the admin just clicked (no date default to narrow it back down).
+  // Arriving with a `?call_type=` or `?is_emergency=true` from an Overview stat tile pre-selects
+  // that filter, matching the all-time count the admin just clicked (no date default to narrow it back down).
   const [filters, setFilters] = useState<CallFilters>(() => {
     const callType = searchParams.get("call_type") as CallType | null;
-    return callType ? { ...EMPTY_CALL_FILTERS, callType } : EMPTY_CALL_FILTERS;
+    const isEmergency = searchParams.get("is_emergency") === "true";
+    return {
+      ...EMPTY_CALL_FILTERS,
+      ...(callType ? { callType } : {}),
+      ...(isEmergency ? { isEmergency: true } : {}),
+    };
   });
   const [draft, setDraft] = useState<CallFilters>(EMPTY_CALL_FILTERS);
   const [filterOpen, setFilterOpen] = useState(false);
@@ -68,6 +83,8 @@ function CallsPageInner() {
     call_type: filters.callType || undefined,
     call_status: filters.callStatus || undefined,
     outcome: filters.outcome || undefined,
+    is_emergency: filters.isEmergency ? true : undefined,
+    location: filters.location.trim() || undefined,
     q: debouncedSearch || undefined,
     page,
     page_size: 20,
@@ -93,7 +110,7 @@ function CallsPageInner() {
             <div className="relative w-full max-w-sm">
               <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <Input
-                placeholder="Search by person name or phone number"
+                placeholder="Search by person name, phone or location"
                 value={search}
                 onChange={(e) => {
                   setSearch(e.target.value);
@@ -126,9 +143,11 @@ function CallsPageInner() {
               <TableRow>
                 <TableHead>Date &amp; time</TableHead>
                 <TableHead>Person</TableHead>
+                <TableHead className="w-10" aria-label="Red flag" />
                 <TableHead>Type</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead>Duration</TableHead>
+                <TableHead>Location</TableHead>
                 <TableHead />
               </TableRow>
             </TableHeader>
@@ -152,6 +171,17 @@ function CallsPageInner() {
                       <p className="text-xs text-muted-foreground">{call.person_phone_number}</p>
                     )}
                   </TableCell>
+                  <TableCell className="w-10 text-center">
+                    {call.is_emergency && (
+                      <span title="Red flag" className="inline-flex items-center">
+                        <Flag
+                          size={16}
+                          className="fill-destructive text-destructive"
+                          aria-label="Red flag"
+                        />
+                      </span>
+                    )}
+                  </TableCell>
                   <TableCell>
                     <CallDirectionLabel
                       incoming={call.call_type === "inbound"}
@@ -163,6 +193,15 @@ function CallsPageInner() {
                     <CallStatusBadge status={call.call_status} />
                   </TableCell>
                   <TableCell>{formatDuration(call.duration_seconds)}</TableCell>
+                  <TableCell className="max-w-[160px]">
+                    {call.person_current_location ? (
+                      <span className="block truncate" title={call.person_current_location}>
+                        {call.person_current_location}
+                      </span>
+                    ) : (
+                      "—"
+                    )}
+                  </TableCell>
                   <TableCell>
                     <Button variant="outline" size="sm" onClick={() => setViewCallId(call.id)}>
                       View more
@@ -238,6 +277,27 @@ function CallsPageInner() {
               <option key={value} value={value}>{label}</option>
             ))}
           </Select>
+        </div>
+        <div className="flex flex-col gap-1.5 sm:col-span-2">
+          <Label htmlFor="call-filter-location">Location</Label>
+          <Input
+            id="call-filter-location"
+            placeholder="Filter by city or location"
+            value={draft.location}
+            onChange={(e) => setDraft((d) => ({ ...d, location: e.target.value }))}
+          />
+        </div>
+        <div className="flex items-center gap-2 sm:col-span-2">
+          <input
+            id="call-filter-red-flag"
+            type="checkbox"
+            checked={draft.isEmergency}
+            onChange={(e) => setDraft((d) => ({ ...d, isEmergency: e.target.checked }))}
+            className="h-4 w-4 rounded border-border accent-destructive"
+          />
+          <Label htmlFor="call-filter-red-flag" className="cursor-pointer font-normal">
+            Red flag only
+          </Label>
         </div>
       </FilterDialog>
     </div>
