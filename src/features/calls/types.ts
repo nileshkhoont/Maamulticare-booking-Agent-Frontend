@@ -9,6 +9,7 @@ export interface Call {
   person_id: string;
   person_full_name?: string | null;
   person_phone_number?: string | null;
+  person_current_location?: string | null;
   appointment_id?: string | null;
   call_type: CallType;
   direction: Direction;
@@ -24,6 +25,7 @@ export interface Call {
   provider_call_id?: string | null;
   provider_conversation_id?: string | null;
   outcome?: CallOutcome | null;
+  is_emergency?: boolean;
   created_at: string;
 }
 

@@ -9,6 +9,8 @@ export interface CallFilters {
   call_type?: CallType;
   call_status?: CallStatus;
   outcome?: CallOutcome;
+  is_emergency?: boolean;
+  location?: string;
   person_id?: string;
   q?: string;
   page?: number;

@@ -1,5 +1,6 @@
 "use client";
 
+import { Flag } from "lucide-react";
 import { Dialog } from "@/components/ui/dialog";
 import { LoadingSpinner } from "@/components/common/loading-spinner";
 import { ErrorBanner } from "@/components/common/error-banner";
@@ -53,12 +54,20 @@ export function CallDetailModal({
 
       {callId && call && (
         <div className="flex flex-col gap-4">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <div>
               <p className="text-xs text-muted-foreground">Call date &amp; time</p>
               <p className="text-base font-medium">{formatDateTime(call.start_time ?? call.created_at)}</p>
             </div>
-            <CallStatusBadge status={call.call_status} />
+            <div className="flex items-center gap-2">
+              {call.is_emergency && (
+                <Badge tone="destructive" className="gap-1">
+                  <Flag size={12} className="fill-destructive text-destructive" aria-hidden="true" />
+                  Red flag
+                </Badge>
+              )}
+              <CallStatusBadge status={call.call_status} />
+            </div>
           </div>
 
           <dl className="grid grid-cols-1 gap-x-4 gap-y-2 text-sm sm:grid-cols-2">
