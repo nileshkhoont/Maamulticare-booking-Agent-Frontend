@@ -169,6 +169,7 @@ function AppointmentsPageInner() {
                     <CallDirectionLabel
                       incoming={appointment.booking_source === "inbound_call"}
                       web={appointment.booking_source === "web_enquiry_call"}
+                      chat={appointment.booking_source === "whatsapp_chat"}
                       label={BOOKING_SOURCE_LABELS[appointment.booking_source] ?? appointment.booking_source}
                     />
                   </TableCell>

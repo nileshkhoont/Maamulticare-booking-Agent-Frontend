@@ -70,6 +70,7 @@ export const BOOKING_SOURCE_LABELS: Record<string, string> = {
   inbound_call: "Incoming call",
   admin_scheduled_call: "Outgoing call",
   web_enquiry_call: "Web outgoing call",
+  whatsapp_chat: "WhatsApp chat",
 };
 
 export const CALL_SCHEDULE_STATUS_LABELS: Record<string, string> = {

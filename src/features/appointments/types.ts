@@ -1,5 +1,13 @@
 import type { AppointmentStatus, BookingSource } from "@/types/enums";
 
+export interface ChatEvent {
+  action: "booked" | "rescheduled" | "cancelled";
+  at: string;
+  from_datetime?: string | null;
+  to_datetime?: string | null;
+  concern?: string | null;
+}
+
 export interface Appointment {
   id: string;
   person_id: string;
@@ -11,6 +19,7 @@ export interface Appointment {
   booking_source: BookingSource;
   original_appointment_id?: string | null;
   notes?: string | null;
+  chat_events?: ChatEvent[];
   created_by_call_id?: string | null;
   day_before_response?: "confirmed" | "wants_reschedule" | "wants_cancel" | "unsure" | null;
   day_before_responded_at?: string | null;

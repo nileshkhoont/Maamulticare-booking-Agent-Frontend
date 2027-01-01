@@ -1,4 +1,4 @@
-import { Globe, PhoneIncoming, PhoneOutgoing } from "lucide-react";
+import { Globe, MessageCircle, PhoneIncoming, PhoneOutgoing } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /** Direction icon (no chip/ring container — just the colored glyph) followed by a text label —
@@ -14,8 +14,8 @@ import { cn } from "@/lib/utils";
  * "Cancelled" status badge in the same row) and not the Status column's green (142° hue — this
  * is 90°, a visibly different yellow-green, so it doesn't collide with "Booked"/"Rescheduled").
  */
-export function CallDirectionLabel({ incoming, web = false, label }: { incoming: boolean; web?: boolean; label: string }) {
-  const Icon = web ? Globe : incoming ? PhoneIncoming : PhoneOutgoing;
+export function CallDirectionLabel({ incoming, web = false, chat = false, label }: { incoming: boolean; web?: boolean; chat?: boolean; label: string }) {
+  const Icon = chat ? MessageCircle : web ? Globe : incoming ? PhoneIncoming : PhoneOutgoing;
   return (
     <span className="flex items-center gap-2">
       <Icon

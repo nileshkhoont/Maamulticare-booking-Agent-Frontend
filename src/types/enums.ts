@@ -1,7 +1,7 @@
 export type AdminRole = "super_admin" | "admin" | "viewer";
 
 export type AppointmentStatus = "booked" | "rescheduled" | "confirmed" | "cancelled" | "completed" | "no_show";
-export type BookingSource = "inbound_call" | "admin_scheduled_call" | "web_enquiry_call";
+export type BookingSource = "inbound_call" | "admin_scheduled_call" | "web_enquiry_call" | "whatsapp_chat";
 
 export type CallType = "inbound" | "outbound_admin_scheduled" | "outbound_reminder" | "outbound_web_enquiry";
 export type Direction = "inbound" | "outbound";

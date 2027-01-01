@@ -12,7 +12,32 @@ import { useCall } from "@/features/calls/hooks";
 import { usePerson } from "@/features/persons/hooks";
 import { APPOINTMENT_STATUS_LABELS, APPOINTMENT_STATUS_TONE, CALL_OUTCOME_LABELS, CALL_TYPE_LABELS } from "@/lib/constants";
 import { formatDateTime, formatDuration } from "@/lib/utils";
-import type { Appointment } from "@/features/appointments/types";
+import type { Appointment, ChatEvent } from "@/features/appointments/types";
+
+const CHAT_ACTION_LABELS = { booked: "Booked", rescheduled: "Rescheduled", cancelled: "Cancelled" };
+
+function ChatActivity({ events }: { events: ChatEvent[] }) {
+  return (
+    <div className="mb-4 rounded-md border p-3 text-sm">
+      <h3 className="mb-2 font-medium">WhatsApp chat</h3>
+      <ul className="flex flex-col gap-2">
+        {events.map((event) => (
+          <li key={`${event.action}-${event.at}`}>
+            <p>
+              {CHAT_ACTION_LABELS[event.action]} in WhatsApp chat on {formatDateTime(event.at)}
+            </p>
+            {event.from_datetime && event.to_datetime && (
+              <p className="text-muted-foreground">
+                From {formatDateTime(event.from_datetime)} to {formatDateTime(event.to_datetime)}
+              </p>
+            )}
+            {event.concern && <p className="text-muted-foreground">Concern: {event.concern}</p>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 /**
  * Shared "View more" detail panel for both the Calls and Appointments tables — opened from
@@ -40,10 +65,18 @@ export function CallDetailModal({
 }) {
   const { data: call, isLoading, isError } = useCall(open && callId ? callId : undefined);
   const { data: person } = usePerson(call?.person_id);
+  const chatEvents = appointment?.chat_events ?? [];
 
   return (
-    <Dialog open={open} onClose={onClose} title="Call details" className="max-w-2xl">
-      {!callId && (
+    <Dialog
+      open={open}
+      onClose={onClose}
+      title={!callId && chatEvents.length > 0 ? "WhatsApp chat details" : "Call details"}
+      className="max-w-2xl"
+    >
+      {chatEvents.length > 0 && <ChatActivity events={chatEvents} />}
+
+      {!callId && chatEvents.length === 0 && (
         <p className="py-8 text-center text-sm text-muted-foreground">
           No call is linked to this record.
         </p>
